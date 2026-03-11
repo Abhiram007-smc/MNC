@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missionaries and Cannibals Problem – BFS Algorithm Visualization</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 1. Title -->
+        <header>
+            <h1>Missionaries and Cannibals Problem</h1>
+            <h2>BFS Algorithm Visualization</h2>
+        </header>
+
+        <!-- 2. Overview Section -->
+        <section class="card overview">
+            <h3>Overview</h3>
+            <p><strong>The Missionaries and Cannibals Problem</strong> is a classic river-crossing puzzle. Three missionaries and three cannibals must cross a river using a boat which can carry at most two people, under the constraint that, for both banks, if there are missionaries present on the bank, they cannot be outnumbered by cannibals.</p>
+            <p><strong>Why in AI?</strong> This puzzle is frequently used in Artificial Intelligence as a toy problem to demonstrate search space, state representation, and state space search algorithms.</p>
+            <p><strong>Breadth-First Search (BFS):</strong> BFS is an algorithm for searching tree or graph data structures. It starts at the tree root and explores all nodes at the present depth prior to moving on to the nodes at the next depth level. It guarantees the shortest path to the goal.</p>
+        </section>
+
+        <!-- 3. Problem Description & 4. State Representation -->
+        <div class="grid-2">
+            <section class="card problem-desc">
+                <h3>Problem Description</h3>
+                <ul>
+                    <li><strong>Missionaries:</strong> 3</li>
+                    <li><strong>Cannibals:</strong> 3</li>
+                    <li><strong>Boat Capacity:</strong> 2</li>
+                </ul>
+                <div class="alert">
+                    <strong>Constraint:</strong> Cannibals must <em>never</em> outnumber missionaries on either side of the river (unless there are 0 missionaries on that side).
+                </div>
+            </section>
+            
+            <section class="card state-rep">
+                <h3>State Representation</h3>
+                <p>We represent the state as a tuple: <strong>(M, C, B)</strong></p>
+                <ul>
+                    <li><strong>M:</strong> Number of missionaries on the left bank</li>
+                    <li><strong>C:</strong> Number of cannibals on the left bank</li>
+                    <li><strong>B:</strong> Boat position (L = Left, R = Right)</li>
+                </ul>
+                <div class="state-badges">
+                    <span class="badge initial">Initial State: (3, 3, L)</span>
+                    <span class="badge goal">Goal State: (0, 0, R)</span>
+                </div>
+            </section>
+        </div>
+
+        <!-- 5. River Simulation -->
+        <section class="card simulation-section">
+            <h3>River Simulation</h3>
+            <div class="simulation-container">
+                <div class="bank left-bank" id="left-bank">
+                    <div class="characters" id="left-chars"></div>
+                </div>
+                <div class="river">
+                    <div class="boat" id="boat" data-pos="L">
+                        <div class="boat-chars" id="boat-chars"></div>
+                    </div>
+                </div>
+                <div class="bank right-bank" id="right-bank">
+                    <div class="characters" id="right-chars"></div>
+                </div>
+            </div>
+            
+            <!-- 9. Explanation Panel & 7. UI Controls -->
+            <div class="controls-panel">
+                <div class="explanation" id="explanation">
+                    <p><strong>Current State:</strong> <span class="state-text">(3, 3, L)</span></p>
+                    <p id="move-desc">Click 'Start BFS' to begin the visualization.</p>
+                </div>
+                <div class="buttons">
+                    <button id="btn-start" class="btn primary">Start BFS</button>
+                    <button id="btn-prev" class="btn" disabled>Previous Step</button>
+                    <button id="btn-next" class="btn" disabled>Next Step</button>
+                    <button id="btn-reset" class="btn secondary">Reset</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. BFS Algorithm Visualization -->
+        <section class="card bfs-vis">
+            <h3>BFS Algorithm Internal State</h3>
+            <div class="bfs-queues">
+                <div class="queue-container">
+                    <h4>Queue (Front to Back)</h4>
+                    <div class="queue-list" id="bfs-queue">
+                        <!-- Queue items will be injected here -->
+                    </div>
+                </div>
+                <div class="visited-container">
+                    <h4>Visited States</h4>
+                    <div class="visited-list" id="bfs-visited">
+                        <!-- Visited items will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. State Tree Visualization -->
+        <section class="card state-tree-section">
+            <h3>State Tree (Solution Path)</h3>
+            <div class="tree-container" id="tree-container">
+                <!-- Tree nodes will be injected here -->
+            </div>
+        </section>
+
+        <!-- 13. Footer -->
+        <footer>
+            <div class="credits">
+                <p>Created by:</p>
+                <p><strong>Abhiram Pitani</strong> (RA241003012410)</p>
+                <p><strong>Teja Reddy</strong> (RA2411003012431)</p>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
